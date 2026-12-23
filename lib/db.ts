@@ -1,4 +1,5 @@
 import mysql from "mysql2/promise";
+import { turborepoTraceAccess } from "next/dist/build/turborepo-access-trace";
 
 const globalForMysql = globalThis as unknown as {
     mysqlPool: mysql.Pool | undefined;
@@ -14,6 +15,7 @@ export const pool =
         database: process.env.MYSQL_DATABASE,
         waitForConnections: true,
         connectionLimit: 10,
+        allowPublicKeyRetrieval: true,
 });
 
 if (process.env.NODE_ENV !== "production") {
