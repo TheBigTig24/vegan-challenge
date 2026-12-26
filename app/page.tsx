@@ -35,14 +35,13 @@ export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <Search />
-      <div className="flex-flex-col gap-2">
+      <div className="flex flex-col flex-grow-1 justify-start gap-2 pt-28">
         {recipes?.map((r, idx) => {
           return (
             <RecipeSquare data={r} key={idx} />
           )
         })}
       </div>
-      <Navbar />
     </div>
   );
 }
