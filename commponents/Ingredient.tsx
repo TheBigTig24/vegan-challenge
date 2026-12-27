@@ -1,6 +1,8 @@
 "use client";
 import { MEASUREMENT_UNITS, UnitCategory } from "@/app/constants/units";
 import { ChangeEvent, useState } from "react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faX } from "@fortawesome/free-solid-svg-icons";
 
 const CATEGORY_LABELS: Record<UnitCategory, string> = {
     volume: 'Volume',
@@ -13,7 +15,26 @@ interface UnitSelectProps {
     onChange: (value: string) => void;
 }
 
-export default function Ingredient() {
+export type IngredientRowValue = {
+    id: string;
+    name: string;
+    amount: string;
+    unit: string;
+};
+
+type IngredientProps = {
+    value: IngredientRowValue;
+    onChange: (patch: Partial<Omit<IngredientRowValue, 'id'>>) => void;
+    onRemove?: () => void;
+    canRemove?: boolean;
+}
+
+export function Ingredient({
+    value,
+    onChange,
+    onRemove,
+    canRemove = false,
+}: IngredientProps) {
 
     const categories: UnitCategory[] = ['volume', 'weight', 'count'];
     const [ingName, setIngName] = useState<string>("");
@@ -35,9 +56,10 @@ export default function Ingredient() {
         {/* Ingredient Name Input */}
         <input 
             type="text" 
+            placeholder="Put name here..."
             className="border border-gray-600 rounded-lg"
-            value={ingName}
-            onChange={(e) =>setIngName(e.target.value)}
+            value={value.name}
+            onChange={(e) => onChange({ name: e.target.value })}
         ></input>
 
         {/* Ingredient Amount and Unit */}
@@ -50,13 +72,13 @@ export default function Ingredient() {
                 min="0"
                 className="text-center w-[15%] border border-gray-600 rounded-lg"
                 value={ingAmt}
-                onChange={(e) => handleAmtChange(e)}
+                onChange={(e) => onChange({ amount: e.target.value })}
             ></input>
 
             {/* Ingredient Unit Input */}
             <select
                 value={ingUnit}
-                onChange={(e) => setIngUnit(e.target.value)}
+                onChange={(e) => onChange({ unit: e.target.value })}
                 className="border border-gray-600 rounded-lg"
             >
                 <option value="">Select unit...</option>
@@ -70,6 +92,17 @@ export default function Ingredient() {
                     </optgroup>
                 ))}
             </select>
+
+            {canRemove && (
+                <button
+                    type="button"
+                    onClick={onRemove}
+                    className="border border-gray-600 bg-red-300 ml-auto rounded-lg px-2 py-1"
+                    aria-label="Remove ingredient"
+                >
+                    <FontAwesomeIcon icon={faX} />
+                </button>
+            )}
         </div>
     </div>);
 }
