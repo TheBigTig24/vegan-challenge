@@ -57,7 +57,7 @@ export function Ingredient({
         <input 
             type="text" 
             placeholder="Put name here..."
-            className="border border-gray-600 rounded-lg"
+            className="border border-gray-600 rounded-lg p-1"
             value={value.name}
             onChange={(e) => onChange({ name: e.target.value })}
         ></input>
